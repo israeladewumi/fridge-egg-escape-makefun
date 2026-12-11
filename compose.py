@@ -66,11 +66,6 @@ def draw_egg(d, cx, base_y, h, mood, lean=0.0, step=0):
                 X(fx), X(fy - 4)], fill=ORANGE, width=X(7))
         d.ellipse([X(fx - 15), X(fy - 7), X(fx + 19), X(fy + 6)],
                   fill=ORANGE, outline=OUTLINE, width=X(2))
-    # motion swooshes trailing behind (they are moving right)
-    for i, dy in enumerate((-14, 6, 26)):
-        y0 = base_y - h * 0.55 + dy
-        d.arc([X(cx - rx - 44 - i * 10), X(y0 - 16), X(cx - rx + 6), X(y0 + 16)],
-              start=120, end=240, fill=(180, 210, 240), width=X(4))
     # body
     pts = egg_points(cx, cy, rx, ry, lean)
     d.polygon(pts, fill=EGG, outline=OUTLINE, width=X(4))
@@ -80,7 +75,7 @@ def draw_egg(d, cx, base_y, h, mood, lean=0.0, step=0):
     # belly shade
     d.arc([X(cx - rx * 0.8), X(cy - ry * 0.2), X(cx + rx * 0.8), X(cy + ry * 0.95)],
           start=25, end=155, fill=EGG_SHADE, width=X(4))
-    ex = cx + rx * 0.18  # faces look toward the door (right)
+    ex = cx - rx * 0.10  # face kept clear of the egg ahead in the file
     ey = cy - ry * 0.18
     ew = rx * 0.34
     if mood == "sleepy":
@@ -147,12 +142,14 @@ def draw_egg(d, cx, base_y, h, mood, lean=0.0, step=0):
 
 def draw_suitcase(d, x, y):
     """Tiny brown suitcase swinging at the leader's side."""
-    d.line([X(x + 22), X(y - 14), X(x + 22), X(y)], fill=OUTLINE, width=X(4))
-    d.rounded_rectangle([X(x), X(y), X(x + 46), X(y + 38)], radius=X(6),
+    d.line([X(x + 30), X(y - 20), X(x + 30), X(y)], fill=OUTLINE, width=X(5))
+    d.rounded_rectangle([X(x), X(y), X(x + 62), X(y + 50)], radius=X(8),
                         fill=(150, 96, 52), outline=OUTLINE, width=X(4))
-    d.line([X(x), X(y + 19), X(x + 46), X(y + 19)], fill=(110, 68, 34), width=X(4))
-    d.rectangle([X(x + 18), X(y + 14), X(x + 28), X(y + 24)], fill=(240, 200, 90),
+    d.line([X(x), X(y + 25), X(x + 62), X(y + 25)], fill=(110, 68, 34), width=X(5))
+    d.rectangle([X(x + 24), X(y + 18), X(x + 38), X(y + 32)], fill=(240, 200, 90),
                 outline=OUTLINE, width=X(2))
+    # leader's other arm down to the handle
+    d.line([X(x + 58), X(y - 34), X(x + 32), X(y - 16)], fill=OUTLINE, width=X(5))
 
 
 def draw_carton(d, base_y):
@@ -295,15 +292,15 @@ def draw_scene():
         d.ellipse([X(fx), X(730 + (6 if i % 2 else -2)), X(fx + 16), X(738 + (6 if i % 2 else -2))],
                   fill=(255, 240, 200, 90))
     eggs = [
-        (386, 196, "lookback", -12, 0),
-        (492, 212, "sleepy", 10, 1),
-        (600, 222, "shush", 12, 0),
-        (708, 234, "nervous", 14, 1),
-        (820, 256, "leader", 16, 0),
+        (378, 212, "lookback", -14, 0, 742),
+        (492, 228, "sleepy", 14, 1, 736),
+        (606, 240, "shush", 16, 0, 742),
+        (720, 252, "nervous", 18, 1, 736),
+        (832, 274, "leader", 22, 0, 742),
     ]
-    for cx, h, mood, lean, step in eggs:
-        draw_egg(d, cx, 742, h, mood, lean, step)
-    draw_suitcase(d, 724, 686)
+    for cx, h, mood, lean, step, by in eggs:
+        draw_egg(d, cx, by, h, mood, lean, step)
+    draw_suitcase(d, 726, 648)
     # vignette: darken the outer corners
     vig = Image.new("RGBA", img.size, (0, 0, 0, 0))
     vd = ImageDraw.Draw(vig)
