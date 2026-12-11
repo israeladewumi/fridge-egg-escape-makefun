@@ -75,7 +75,7 @@ def draw_egg(d, cx, base_y, h, mood, lean=0.0, step=0):
     # belly shade
     d.arc([X(cx - rx * 0.8), X(cy - ry * 0.2), X(cx + rx * 0.8), X(cy + ry * 0.95)],
           start=25, end=155, fill=EGG_SHADE, width=X(4))
-    ex = cx - rx * 0.10  # face kept clear of the egg ahead in the file
+    ex = cx - rx * 0.18  # face kept clear of the egg ahead in the file
     ey = cy - ry * 0.18
     ew = rx * 0.34
     if mood == "sleepy":
@@ -161,6 +161,9 @@ def draw_carton(d, base_y):
     d.polygon([(X(196), X(base_y - 110)), (X(150), X(base_y - 262)),
                (X(310), X(base_y - 238)), (X(330), X(base_y - 96))],
               fill=CARTON, outline=OUTLINE, width=X(4))
+    # embossed egg oval on the lid so the carton reads at a glance
+    lid_egg = egg_points(232, base_y - 178, 30, 40)
+    d.polygon(lid_egg, fill=(190, 156, 106), outline=CARTON_DK, width=X(3))
     # base tray
     d.polygon([(X(88), X(base_y - 96)), (X(338), X(base_y - 96)),
                (X(322), X(base_y)), (X(104), X(base_y))],
@@ -287,10 +290,12 @@ def draw_scene():
     d.line([X(952), X(52), X(884), X(972)], fill=(255, 255, 240), width=X(5))
     # the escape: carton, footprint trail, five eggs in single file
     draw_carton(d, 742)
+    # soft shadow band behind the file, then a brighter footprint trail
+    d.ellipse([X(300), X(700), X(940), X(750)], fill=(4, 8, 20, 110))
     for i in range(9):
         fx = 360 + i * 52
         d.ellipse([X(fx), X(730 + (6 if i % 2 else -2)), X(fx + 16), X(738 + (6 if i % 2 else -2))],
-                  fill=(255, 240, 200, 90))
+                  fill=(255, 240, 200, 140))
     eggs = [
         (378, 212, "lookback", -14, 0, 742),
         (492, 228, "sleepy", 14, 1, 736),
